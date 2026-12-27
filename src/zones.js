@@ -80,7 +80,7 @@ export function home(G) {
   z.int(st.x, st.y, st.z, () => gas ? 'Turn the stove off' : null, () => { gas = false; knob.rotation.x = 1.5; sfx.click(); G.say('The hissing stops.'); });
   s.box(4.9, F + 1.15, 12.8, 0.03, 0.15, 0.1, '#f4efe2').box(4.88, F + 1.2, 12.8, 0.03, 0.05, 0.03, '#c9b18a').box(3, F + 2.95, 11, 0.35, 0.1, 0.35, '#c9b18a');
   const bulb = z.add(new THREE.PointLight('#ffd9a0', 0, 7, 1.4), 3, F + 2.6, 11);
-  z.int(4.88, F + 1.22, 12.8, 'Kitchen light', () => { sfx.click(); if (gas && z.t > 4) { sfx.boom(); G.die('gas', { style: 'burn', imp: V(4, 6, 1), flash: '#ffd27a' }); } else { dark = !dark; bulb.intensity = dark ? 0 : 12; } });
+  z.int(4.88, F + 1.22, 12.8, () => p.x < 4.95 ? 'Kitchen light' : null, () => { sfx.click(); if (gas && z.t > 4) { sfx.boom(); G.die('gas', { style: 'burn', imp: V(4, 6, 1), flash: '#ffd27a' }); } else { dark = !dark; bulb.intensity = dark ? 0 : 12; } });
   z.up(() => loop('gas', 'hiss', gas && p.y > 2.8 && z.indoor(p) ? Math.max(0, 0.09 - p.distanceTo(st) * 0.012) : 0));
   // living room bits
   z.box(4.4, F, 9.4, 0.85, 0.45, 2.1, '#3f7480'); s.box(4.75, F + 0.4, 9.4, 0.25, 0.5, 2.1, '#376671').box(4.3, F + 0.45, 9.0, 0.6, 0.12, 0.8, '#4b8592').box(4.3, F + 0.45, 9.85, 0.6, 0.12, 0.8, '#4b8592').box(3, F + 0.004, 10.5, 1.2, 0.012, 3, '#b8493d').box(3, F + 0.012, 10.5, 0.9, 0.012, 2.6, '#d9a45f').box(3.2, F + 0.01, 14.2, 0.35, 0.03, 0.26, '#f4efe2', [0, 0.4, 0]).box(1.3, F, 13.6, 0.3, 0.7, 0.8, '#8a5f3e').cyl(1.3, F + 0.7, 13.6, 0.1, 0.2, '#b8493d').ball(1.3, F + 1.05, 13.6, 0.22, '#5f8a4e'); z.col(1.3, F, 13.6, 0.4, 0.8, 0.8);
@@ -162,7 +162,7 @@ export function home(G) {
   // pedestrians across the way
   for (const [x, zz, d, c] of [[10, -6.6, 1, '#c94f3d'], [-5, -5.6, 1, '#6f8f5e'], [40, 5.8, -1, '#e2b13c'], [30, 6.6, 1, '#5a6e8c']]) { const m = z.add(person({ top: c, skin: pick(['#d9a47c', '#8d5a3b', '#f0c9a4']) }), x, 0.12, zz); let xx = x; const [a, b] = zz < 0 ? [3, 24] : [25, 55]; let dir = d; z.up(dt => { xx += dir * 1.1 * dt; if (xx > b) dir = -1; if (xx < a) dir = 1; m.position.x = xx; m.rotation.y = dir > 0 ? -PI / 2 : PI / 2; const q = Math.sin(z.t * 6 + x) * 0.5; m.legL.rotation.x = q; m.legR.rotation.x = -q; m.armL.rotation.x = -q * 0.7; m.armR.rotation.x = q * 0.7; }); }
   z.up(() => { if (p.y < 1 && p.fell > 2.7) G.die('gravity', { imp: V(0, 1.5, -1) }); });
-  z.spawn = { x: 6.2, y: F, z: 11.4, yaw: PI * 0.75 }; z.first = 'Find your work clothes and your bus pass.';
+  z.spawn = { x: 6.2, y: F, z: 11.6, yaw: PI / 2 }; z.first = 'Find your work clothes and your bus pass.';
   return z.done();
 }
 
