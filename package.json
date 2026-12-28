@@ -11,6 +11,7 @@
   "devDependencies": {
     "@fontsource/courier-prime": "^6.0.0",
     "@fontsource/overpass": "^6.0.1",
+    "@fontsource/reenie-beanie": "^6.0.0",
     "esbuild": "^0.28.2",
     "three": "^0.180.0"
   }

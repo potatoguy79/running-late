@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Running Late</title><meta name="description" content="You have two hours to get to work. Almost everything between your bed and the time clock will kill you. A game by Andres Campos.">
+<title>Running Late</title><meta name="description" content="Get to work by 9:00. Most of the city is trying to kill you. A game by Andres Campos.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2315181d'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-weight='900' font-size='19' text-anchor='middle' fill='%23ffb52e'%3E14%3C/text%3E%3C/svg%3E"><style>/*CSS*/</style></head><body>
 <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
 <div id="hud" hidden><div id="slip"><div id="goal"></div><div id="items"></div></div><div id="clk">7:00</div><div id="dot"></div><div id="use"><b>E</b><span></span></div><div id="cap" role="status"></div>
 <button class="tb" id="t-jump">Jump</button><button class="tb" id="t-run">Run</button><button class="tb" id="t-crouch">Crouch</button><button class="tb" id="t-pause">Pause</button><div id="stick"><i></i></div></div>
-<main id="title" hidden><div class="blind"><b aria-hidden="true">14</b><h1>Running Late</h1></div>
-<div class="card"><p>Your shift starts at 9:00. Almost everything between your bed and the time clock can kill you, and today it’s all going to try.</p><div class="row"><button id="b-start">Wake up</button><button id="b-log" class="plain">Death certificates, <span id="t-n"></span></button></div>
-<p class="keys">WASD to walk, Shift to run, C to crouch, Space to jump, E to use things.</p><p class="credit">Made by Andres Campos</p></div></main>
+<main id="title" hidden><div class="table"><header><b>14</b><div><h1>Running Late</h1><p>Alder St to Downtown. Sunday service.</p></div></header>
+<ol><li><time>7:00</time><button id="b-start">Wake up</button></li><li><time>7:05</time><button id="b-log">Death certificates <small id="t-n"></small></button></li><li><time>7:10</time><button id="b-set">Settings</button></li><li class="end"><time>9:00</time><span>Clock in <small id="t-best"></small></span></li></ol>
+<p class="keys">WASD walk, Shift run, C crouch, Space jump, E use</p><p class="credit">Made by Andres Campos</p></div></main>
 <div id="cert" class="over" hidden><section class="sheet" aria-label="Death certificate"><header><div><h2>Certificate of Death</h2><p>City Records, Office of Avoidable Matters</p></div><p id="c-no"></p></header>
 <div class="cols"><dl><div><dt>Cause of death</dt><dd id="c-cause"></dd></div><div><dt>Contributing factors</dt><dd id="c-factor"></dd></div><div><dt>Place</dt><dd id="c-place"></dd></div><div><dt>Time of death</dt><dd id="c-time"></dd></div></dl><div class="pic"><canvas id="photo" width="480" height="360"></canvas><small id="c-new"></small><div class="stamp">PREVENTABLE</div></div></div>
 <p class="next"><b>Next time:</b> <span id="c-next"></span></p><div class="row"><button id="b-again"></button><button id="b-wake" class="plain">Wake up at 7:00</button><button id="b-log2" class="plain">All certificates</button><button id="b-menu" class="plain">Title</button></div></section></div>
