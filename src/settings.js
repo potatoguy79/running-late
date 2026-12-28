@@ -1,0 +1,27 @@
+// Settings. Every row on the screen comes from this list.
+export const DEF = { fov: 72, invert: 'off', bob: 'on', shake: 1, fx: 1, bg: 1, quality: 'auto', shadows: 'on', ink: 'normal', light: 1, flash: 'on', pace: 'normal', duck: 'hold', run: 'hold', caps: 'normal', dot: 'on', clk: 'on', side: 'right', big: 'normal' };
+export const KEYS = { fwd: ['Forward', 'KeyW'], back: ['Back', 'KeyS'], left: ['Left', 'KeyA'], right: ['Right', 'KeyD'], run: ['Run', 'ShiftLeft'], duck: ['Crouch', 'KeyC'], jump: ['Jump', 'Space'], use: ['Use', 'KeyE'] };
+const YN = [['on', 'On'], ['off', 'Off']];
+const ROWS = [
+  ['Playing', [['pace', 'Clock', [['relaxed', 'Relaxed'], ['normal', 'Normal'], ['cruel', 'Cruel']], 'Relaxed gives you more time, but doesn’t count for your earliest clock in.'], ['run', 'Run', [['hold', 'Hold'], ['always', 'Always'], ]], ['duck', 'Crouch', [['hold', 'Hold'], ['toggle', 'Press once']], null, 'mouse']]],
+  ['Looking', [['sens', 'Look speed', 0.3, 2.5, 0.1], ['fov', 'Field of view', 60, 100, 2], ['invert', 'Flip up and down', YN], ['bob', 'Head bob', YN], ['shake', 'Camera shake', 0, 1.5, 0.1]]],
+  ['Sound', [['vol', 'Volume', 0, 1, 0.05], ['fx', 'Effects', 0, 1.5, 0.05], ['bg', 'Street and engines', 0, 1.5, 0.05]]],
+  ['Picture', [['quality', 'Quality', [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]], ['shadows', 'Shadows', YN], ['ink', 'Outlines', [['off', 'Off'], ['thin', 'Thin'], ['normal', 'Normal'], ['bold', 'Bold']]], ['light', 'Brightness', 0.7, 1.5, 0.05], ['flash', 'Bright flashes', YN]]],
+  ['On screen', [['caps', 'Captions', [['off', 'Off'], ['normal', 'Normal'], ['large', 'Large']]], ['dot', 'Center dot', YN], ['clk', 'Clock', YN]]],
+  ['Touch', [['side', 'Walk with', [['right', 'Left thumb'], ['left', 'Right thumb']]], ['big', 'Buttons', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large']]]], 'touch'],
+];
+const NAMES = { Space: 'Space', ShiftLeft: 'Left Shift', ShiftRight: 'Right Shift', ControlLeft: 'Left Ctrl', ControlRight: 'Right Ctrl', AltLeft: 'Left Alt', AltRight: 'Right Alt', MetaLeft: 'Left Cmd', MetaRight: 'Right Cmd', ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Quote: "'", BracketLeft: '[', BracketRight: ']', Minus: '-', Equal: '=', Backquote: '`', Backslash: '\\' };
+export const keyName = c => NAMES[c] || c.replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Pad ');
+export function buildSettings(box, save, changed) {
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }; box.textContent = '';
+  for (const [title, rows, who] of ROWS) { const g = el('fieldset', who ? 'only-' + who : ''); g.append(el('legend', '', title));
+    for (const [k, name, a, b, c] of rows) { const r = el('div', 'opt' + (c === 'mouse' ? ' only-mouse' : ''));
+      if (Array.isArray(a)) { r.append(el('span', '', name)); const s = el('div', 'seg'); s.setAttribute('role', 'radiogroup'); s.setAttribute('aria-label', name); for (const [v, t] of a) { const q = el('button', '', t); q.type = 'button'; q.dataset.k = k; q.dataset.v = v; q.setAttribute('role', 'radio'); const mark = () => q.setAttribute('aria-checked', String(save.set[k] === v)); mark(); q.onclick = () => { save.set[k] = v; for (const o of s.children) o.setAttribute('aria-checked', String(o === q)); changed(k); }; s.append(q); } r.append(s); g.append(r); if (b) g.append(el('p', 'hint', b)); }
+      else { const own = k === 'sens' || k === 'vol' ? save : save.set, i = el('input'), l = el('label', '', name), out = el('output'); i.type = 'range'; i.min = a; i.max = b; i.step = c; i.value = own[k]; i.id = 'o-' + k; l.htmlFor = i.id; const show = () => { out.textContent = k === 'fov' ? i.value + '°' : Math.round(i.value * 100) + '%'; i.style.setProperty('--f', (i.value - a) / (b - a) * 100 + '%'); }; show(); i.oninput = () => { own[k] = +i.value; show(); changed(k); }; r.append(l, i, out); g.append(r); } }
+    box.append(g); }
+  const g = el('fieldset', 'only-mouse'); g.append(el('legend', '', 'Keys')); const d = el('div', 'keys'); let wait = null;
+  const paint = () => { for (const b of d.querySelectorAll('button')) b.textContent = keyName(save.keys[b.dataset.a]); };
+  for (const a in KEYS) { const r = el('div', 'opt'), b = el('button', 'key'); b.type = 'button'; b.dataset.a = a; r.append(el('span', '', KEYS[a][0]), b); b.setAttribute('aria-label', KEYS[a][0] + ' key'); b.onclick = () => { if (wait) { wait.classList.remove('wait'); } paint(); wait = b; b.classList.add('wait'); b.textContent = 'Press a key'; }; d.append(r); } paint(); g.append(d, el('p', 'hint', 'Click a key to change it. Arrow keys always walk, a click always uses things, and Esc pauses.')); box.append(g);
+  if (box.off) box.off(); const grab = e => { if (!wait) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.code !== 'Escape' && !/^Arrow/.test(e.code) && e.code) { const a = wait.dataset.a, other = Object.keys(save.keys).find(q => save.keys[q] === e.code); if (other) save.keys[other] = save.keys[a]; save.keys[a] = e.code; changed('keys'); } wait.classList.remove('wait'); wait = null; paint(); };
+  addEventListener('keydown', grab, true); box.off = () => removeEventListener('keydown', grab, true); box.drop = () => { if (wait) { wait.classList.remove('wait'); wait = null; paint(); } };
+}

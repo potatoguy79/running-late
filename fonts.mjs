@@ -3,7 +3,7 @@ import * as ot from 'opentype.js'; import wawoff from 'wawoff2'; import { readFi
 const opentype = ot.default || ot, AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', az = AZ.toLowerCase(), N = '0123456789', P = '&/.,!?$-%:()\'’';
 const F = {
   script: ['yellowtail', 400, AZ + az + N + P], bubble: ['titan-one', 400, AZ + az + N + P], deli: ['shrikhand', 400, AZ + az + N + P], roman: ['cinzel', 700, AZ + N + P], race: ['racing-sans-one', 400, AZ + N + P], fat: ['abril-fatface', 400, AZ + az + N + P], deco: ['limelight', 400, AZ + N + P],
-  brush: ['carter-one', 400, AZ + az + N + P], cafe: ['leckerli-one', 400, AZ + az + N + P], block: ['bungee', 400, AZ + N + P], slab: ['alfa-slab-one', 400, AZ + az + N + P], tall: ['oswald', 700, AZ + az + N + P], tube: ['monoton', 400, 'VAPES'], marker: ['permanent-marker', 400, AZ + az + N + P], round: ['righteous', 400, AZ + az + N + P],
+  brush: ['carter-one', 400, AZ + az + N + P], cafe: ['leckerli-one', 400, AZ + az + N + P], block: ['bungee', 400, AZ + N + P], slab: ['alfa-slab-one', 400, AZ + az + N + P], tall: ['oswald', 700, AZ + az + N + P], marker: ['permanent-marker', 400, AZ + az + N + P], round: ['righteous', 400, AZ + az + N + P],
 };
 const out = {}; for (const [k, [pkg, wt, set]] of Object.entries(F)) {
   const b = Buffer.from(await wawoff.decompress(readFileSync(`node_modules/@fontsource/${pkg}/files/${pkg}-latin-${wt}-normal.woff2`))), f = opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), u = 1000 / f.unitsPerEm, g = {}, kern = {}, R = v => Math.round(v * u);

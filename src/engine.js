@@ -203,10 +203,10 @@ export class View {
     this.scene.add(this.hemi, this.sun, this.sun.target);
     { const g = new Geo(); reseed(99); for (let i = 0; i < 15; i++) { const a = i * 0.419 + rnd() * 0.2, r = 150 + rnd() * 30, x = Math.cos(a) * r, zz = Math.sin(a) * r, y = 34 + rnd() * 46, k = 5 + rnd() * 5; for (let j = 0; j < 5; j++) g.egg(x - Math.sin(a) * (j - 2) * k * 1.1, y + (j % 2) * k * 0.35, zz + Math.cos(a) * (j - 2) * k * 1.1, k * (1.1 - Math.abs(j - 2) * 0.24), '#ffffff', 1.1, 0.62, 1.1); } this.clouds = g.mesh(new THREE.MeshBasicMaterial({ vertexColors: true }), false); this.scene.add(this.clouds); }
     this.rt = new THREE.WebGLRenderTarget(8, 8, { samples: 4, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(8, 8, THREE.FloatType) });
-    this.u = { tC: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, px: { value: new THREE.Vector2() }, flash: { value: new THREE.Vector4(1, 1, 1, 0) }, look: { value: 0 }, indoor: { value: 0 }, tick: { value: 0 }, rad: { value: 200 }, asp: { value: 1 } };
+    this.u = { tC: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, px: { value: new THREE.Vector2() }, flash: { value: new THREE.Vector4(1, 1, 1, 0) }, look: { value: 0 }, indoor: { value: 0 }, tick: { value: 0 }, rad: { value: 200 }, asp: { value: 1 }, inkk: { value: 1 }, lift: { value: 1 } };
     this.post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: this.u, depthTest: false, depthWrite: false,
       vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-      fragmentShader: `varying vec2 v;uniform sampler2D tC,tD;uniform vec2 px;uniform vec4 flash;uniform float look,indoor,tick,rad;
+      fragmentShader: `varying vec2 v;uniform sampler2D tC,tD;uniform vec2 px;uniform vec4 flash;uniform float look,indoor,tick,rad,inkk,lift;
       float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
       float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
       vec2 W;float D(vec2 o){float q=texture2D(tD,v+W+o*px).x;return ${REV ? 'q' : '1.-q'};}
@@ -222,7 +222,7 @@ export class View {
         vec3 sky=mix(vec3(.62,.86,.98),vec3(.10,.42,.86),smoothstep(-.1,.8,(v.y-.5)*.9+look));
         bool isSky=d<=1e-7;
         if(isSky){c=sky;l=0.;sil=0.;}else{c*=mix(vec3(1.),vec3(.52,.56,.76),ao*T.a*.62);c=mix(c,vec3(.62,.86,.98),smoothstep(40.,190.,z)*.5*(1.-indoor));}
-        float ra=min(T.a,min(min(texture2D(tC,v+vec2(px.x,0)).a,texture2D(tC,v-vec2(px.x,0)).a),min(texture2D(tC,v+vec2(0,px.y)).a,texture2D(tC,v-vec2(0,px.y)).a)));c=mix(c,vec3(.006,.006,.012),clamp(max(l,sil),0.,1.)*smoothstep(.0,.9,ra));
+        float ra=min(T.a,min(min(texture2D(tC,v+vec2(px.x,0)).a,texture2D(tC,v-vec2(px.x,0)).a),min(texture2D(tC,v+vec2(0,px.y)).a,texture2D(tC,v-vec2(0,px.y)).a)));c=mix(c,vec3(.006,.006,.012),clamp(max(l,sil),0.,1.)*smoothstep(.0,.9,ra)*min(inkk*4.,1.));c=pow(max(c,0.),vec3(1./lift));
         c=mix(c,flash.rgb,flash.a);
         gl_FragColor=sRGBTransferOETF(vec4(clamp(c,0.,1.),1.));
       }` }));
@@ -236,7 +236,9 @@ export class View {
         vec3 A=.5*(texture2D(t,v+g*(1./3.-.5)).rgb+texture2D(t,v+g*(2./3.-.5)).rgb),B=A*.5+.25*(texture2D(t,v-g*.5).rgb+texture2D(t,v+g*.5).rgb);float k=L(B);gl_FragColor=vec4(k<lo||k>hi?A:B,1.);}` })));
     this.pc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.scale = 1; this.size();
   }
-  size() { const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75) * this.scale; this.r.setPixelRatio(pr); this.r.setClearColor(0, 1); this.r.setSize(w, h, false); const W = Math.max(2, w * pr | 0), H = Math.max(2, h * pr | 0); this.rt.setSize(W, H); this.rt2.setSize(W, H); this.u2.px.value.set(1 / W, 1 / H); this.u.rad.value = 0.34 * H * 0.5 / Math.tan(this.cam.fov * Math.PI / 360) / Math.max(1, H / 900); this.u.px.value.set(1 / W, 1 / H).multiplyScalar(Math.max(1, H / 900)); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  // everything in Settings that changes the picture
+  setup({ quality, shadows, ink, light, fov }) { const small = matchMedia('(pointer: coarse)').matches, q = { low: 0.55, medium: 0.8 }[quality] || 1; this.auto = quality === 'auto'; this.scale = q; this.u.inkk.value = { off: 0, thin: 0.72, normal: 1, bold: 1.6 }[ink] ?? 1; this.u.lift.value = light; this.cam.fov = fov; const sh = this.sun.shadow, m = quality === 'low' ? 1024 : quality === 'medium' || small ? 2048 : 3072; this.sun.castShadow = shadows; if (sh.mapSize.x !== m) { sh.mapSize.set(m, m); if (sh.map) { sh.map.dispose(); sh.map = null; } } this.size(); }
+  size() { const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75) * this.scale; this.r.setPixelRatio(pr); this.r.setClearColor(0, 1); this.r.setSize(w, h, false); const W = Math.max(2, w * pr | 0), H = Math.max(2, h * pr | 0); this.rt.setSize(W, H); this.rt2.setSize(W, H); this.u2.px.value.set(1 / W, 1 / H); this.u.rad.value = 0.34 * H * 0.5 / Math.tan(this.cam.fov * Math.PI / 360) / Math.max(1, H / 900); this.u.px.value.set(1 / W, 1 / H).multiplyScalar(Math.max(1, H / 900) * (this.u.inkk.value || 1)); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   render(focus, indoor, lowSun) {
     { this.low = (this.low || 0) + ((lowSun ? 1 : 0) - (this.low || 0)) * 0.12; const k = this.low; this.sun.position.set(focus.x - 22 + 8 * k, focus.y + 30 - 13 * k, focus.z - 16 - 12 * k); } this.sun.target.position.copy(focus);
     this.u.indoor.value = indoor ? 1 : 0; this.hemi.groundColor.set(indoor ? '#d8cbb8' : '#a58f78'); this.hemi.intensity = indoor ? 2.9 : 1.9; this.u.look.value = this.cam.getWorldDirection(new THREE.Vector3()).y * 1.1;

@@ -14,13 +14,14 @@ export function initAudio() {
 }
 let cur = ''; export function room(n) { if (!A || cur === n) return; cur = n; conv.buffer = rooms[n][0]; wet.gain.setTargetAtTime(rooms[n][1], A.currentTime, 0.1); }
 export const inside = on => { if (A) muffle.frequency.setTargetAtTime(on ? 520 : 18000, A.currentTime, 0.15); };
+export const mix = { fx: 1, bg: 1 };
 export const setVol = v => { vol.v = v; if (out) out.gain.value = v; };
 export function ear(p, f) { if (!A) return; const L = A.listener; if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); } }
 // Once you're dead the world keeps going behind the certificate with you still lying in the thing that got you. gate 1: each sound may finish what it was doing once. gate 2: silence.
 let gate = 0, spent = new Set(); const heard = {}; export const hush = n => { if (n === 'die') { spent = new Set(Object.keys(heard).filter(k => performance.now() - heard[k] < 700)); return; } gate = n; };
 function play(name, { v = 1, at = null, rate = 1, vary = 0.05, delay = 0, ref = 2.5 } = {}) {
   if (gate === 2 || (gate && spent.has(name))) return; if (gate) spent.add(name); heard[name] = performance.now(); if (globalThis.__snd) globalThis.__snd.push(name); if (!A || A.state !== 'running') return; const S = sets[name]; if (!S) return; let k = S[Math.random() * S.length | 0]; if (S.length > 1 && k === lastPick[name]) k = S[(S.indexOf(k) + 1) % S.length]; lastPick[name] = k; const b = buf[k]; if (!b) return;
-  const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * vary); g.gain.value = v * (0.9 + Math.random() * 0.2); s.connect(g); let e = g;
+  const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; s.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * vary); g.gain.value = v * mix.fx * (0.9 + Math.random() * 0.2); s.connect(g); let e = g;
   if (at) { const p = A.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = 1.1; if (p.positionX) { p.positionX.value = at.x; p.positionY.value = at.y; p.positionZ.value = at.z; } else p.setPosition(at.x, at.y, at.z); g.connect(p); e = p; }
   e.connect(dry); e.connect(conv); s.start(A.currentTime + delay);
 }
@@ -37,6 +38,6 @@ const GAIN = { fan: 1.1, bus: 7, roller: 4.5, lift: 6, street: 5, city: 4.5, bir
 export function loop(name, v, rate = 1) {
   if (gate === 2) v = 0; if (globalThis.__loop) globalThis.__loop[name] = v;
   if (!A) return; let l = loops[name]; if (!l) { const k = Object.keys(files).find(f => f === 'loop_' + name); if (!buf[k] || v <= 0) return; const s = A.createBufferSource(), g = A.createGain(); s.buffer = buf[k]; s.loop = true; s.loopStart = 0.15; s.loopEnd = 0.15 + files[k][2]; g.gain.value = 0; s.connect(g); g.connect(/street|city|birds/.test(name) ? muffle : out); s.start(0, 0.15 + Math.random() * files[k][2] * 0.8); l = loops[name] = { s, g }; }
-  l.g.gain.setTargetAtTime(v * (GAIN[name] || 1), A.currentTime, 0.12); l.s.playbackRate.setTargetAtTime(rate, A.currentTime, 0.15);
+  l.g.gain.setTargetAtTime(v * mix.bg * (GAIN[name] || 1), A.currentTime, 0.12); l.s.playbackRate.setTargetAtTime(rate, A.currentTime, 0.15);
 }
 export const quiet = () => { for (const k in loops) loop(k, 0); };
