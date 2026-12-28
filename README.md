@@ -9,9 +9,20 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 ## Controls
 - WASD walks, mouse looks, Shift runs, C crouches, Space jumps
 - E or click uses things, P or Esc pauses, R tries again after a death
-- On a touch screen: left side walks, right side looks, tap the prompt to use things
+- On a touch screen: left thumb walks, right thumb looks, buttons run, crouch and jump, and a tap uses whatever you're looking at
 
 ## What's new
+**12/27/26, fourth update**
+- No more shortcuts. You can't leave by the window and run along the awnings, walk the gutter past everything, slip round the barriers or squeeze through things
+- Turning up after 9:30 now ends the day. There are 4 endings
+- Both streets bend at each end and carry on round the corner, so traffic comes from somewhere and goes somewhere
+- Every shop has a lit inside you can see into, laundromat first
+- New buses inside and out, and wheels that turn on everything
+- Meridian House has a new front, lobby and elevators
+- Apartment: proper work clothes, a bathroom door, a bedroom doorway you can use, a rebuilt staircase and a finished note on the wall
+- Flicker removed from windowsills, vents, the bathroom rug, the stairs and hundreds of other spots
+- Touch controls rebuilt for phones, tablets and touchscreen laptops
+
 **12/27/26, third update**
 - Real models made by real 3D artists: furniture, kitchen, cars, bikes, plants, street furniture and people, all redrawn in the game's ink style
 - Your apartment is rebuilt from scratch, and the front door no longer snags you or flickers
@@ -48,6 +59,10 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 - [Water cooler](https://sketchfab.com/3d-models/4b88c4c4e94c497ca39f831f374e89fc) by tboiston
 - [Skateboard](https://sketchfab.com/3d-models/4bd311032f364db18dafffb866ddb9f3) by IrenaSantoso
 - ["Panasonic RC 6088"](https://sketchfab.com/3d-models/72801a6b5e8044a19fd14498493efc14) clock radio by sirenko
+- ["Karosa C734"](https://sketchfab.com/3d-models/21262813724e401b88333d381c4626f7) bus by swifterik
+- ["Men's Two Piece Suit"](https://sketchfab.com/3d-models/8cafbab7a73e4fb7966a00659a4e31ef) by dineshthennarasan
+- ["Wood Clothes Hanger"](https://sketchfab.com/3d-models/3b5ada364d634aa18007f9c8d8dc79ce) by roh3d
+- ["Denim shirt"](https://sketchfab.com/3d-models/93189d4d74344474952256c666537d7e) by hellbrush
 
 **Models, CC0:** furniture, people and cars by [Quaternius](https://quaternius.com), street and kitchen pieces by [Kay Lousberg](https://kaylousberg.com), ceiling fan by [Poly Haven](https://polyhaven.com)
 

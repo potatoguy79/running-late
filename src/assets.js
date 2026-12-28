@@ -12,7 +12,7 @@ async function props() {
 }
 const glb = (k, f) => loader.loadAsync(url(f)).then(g => { GLB[k] = g; });
 export async function loadAssets(tick) {
-  const P = ['suit', 'casual', 'sleeve', 'shirt', 'alt', 'fcasual', 'dress', 'tank'], T = ['cooler', 'piano', 'skateboard', 'toaster', 'vending', 'clock'], jobs = [props(), loadSounds(), glb('goose', 'goose.glb'), ...P.map(k => glb(k, `p_${k}.glb`)), ...T.map(k => glb('t_' + k, `t_${k}.glb`)), ...['wave'].map(k => new THREE.TextureLoader().loadAsync(url(`art_${k}.webp`)).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ART[k] = t; }).catch(() => {}))];
+  const P = ['suit', 'casual', 'sleeve', 'shirt', 'alt', 'fcasual', 'dress', 'tank'], T = ['cooler', 'piano', 'skateboard', 'toaster', 'vending', 'clock', 'suit', 'hanger', 'denim', 'bus'], jobs = [props(), loadSounds(), glb('goose', 'goose.glb'), ...P.map(k => glb(k, `p_${k}.glb`)), ...T.map(k => glb('t_' + k, `t_${k}.glb`)), ...['wave'].map(k => new THREE.TextureLoader().loadAsync(url(`art_${k}.webp`)).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ART[k] = t; }).catch(() => {}))];
   let n = 0; jobs.forEach(j => j.then(() => tick(++n / jobs.length))); await Promise.all(jobs);
   glb('potato', 'potato.glb').catch(() => {}); // the big one arrives when it arrives
 }
@@ -22,7 +22,7 @@ const texMats = new Map();
 export function hero(k, { h, l, ry = 0 }) {
   const src = GLB['t_' + k].scene.clone(true), inner = new THREE.Group(); inner.add(src); inner.rotation.y = ry; const g = new THREE.Group(); g.add(inner); g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g, true), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), q = h ? h / s.y : l / Math.max(s.x, s.z);
   inner.scale.setScalar(q); inner.position.set(-c.x * q, -b.min.y * q, -c.z * q); g.size = s.multiplyScalar(q);
-  src.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (m.opacity < 0.5) { o.visible = false; return; } if (!texMats.has(m)) texMats.set(m, drawn(new THREE.MeshLambertMaterial({ map: m.map, color: m.map ? '#ffffff' : m.color, side: m.side }))); o.material = texMats.get(m); o.userData.keep = true; }); return g;
+  src.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (m.opacity < 0.5 && k !== 'bus') { o.visible = false; return; } if (!texMats.has(m)) texMats.set(m, drawn(new THREE.MeshLambertMaterial({ map: m.map, color: m.map ? '#ffffff' : m.color, side: k === 'suit' || k === 'denim' ? THREE.DoubleSide : m.side }))); o.material = texMats.get(m); o.material.name = m.name; o.userData.keep = true; }); g.hero = k; return g;
 }
 
 // ---- skinned people
