@@ -85,7 +85,7 @@ export function home(G) {
   z.col(8.65, F, 8.55, 0.5, 0.9, 0.5); s.prop('Houseplant_7', 8.65, F, 8.55, 0.4, { s: 1.5 }).prop('Trashcan_Small2', 5.36, F, 12.76).egg(5.36, F + 0.29, 12.74, 0.06, '#f7f4ea').egg(6.22, F + 0.05, 12.5, 0.05, '#f7f4ea').egg(5.78, F + 0.045, 12.45, 0.045, '#f7f4ea');
   s.taper(5.75, F + 0.012, 11.05, 0.42, 0.07, 0.36, 0.6, '#f3f3ee', [0, 0.5, 0]).taper(5.95, F + 0.012, 10.85, 0.3, 0.06, 0.5, 0.7, '#d8342c', [0, 1.1, 0]); shoes(s, 6.9, F, 9.0, '#f3f3ee', 0.4);
   pic('wave', 8.97, F + 1.75, 10.35, 1.05, -PI / 2); pic('chatnoir', 5.9, F + 1.75, 12.9, 0.5, PI); pic('hare', 8.3, F + 1.75, 12.9, 0.42, PI);
-  s.prop('Door_9', 5.57, F, 12.37, -0.35, { sx: 1.12 }); for (const k of [0.15, 0.45, 0.75]) z.col(5.12 + k * 0.92, F, 12.21 + k * 0.33, 0.3, 2.1, 0.14); // both inside doors stand open
+  s.prop('Door_9', 5.57, F, 12.37, PI - 0.35, { sx: 1.12 }); for (const k of [0.15, 0.45, 0.75]) z.col(5.12 + k * 0.92, F, 12.21 + k * 0.33, 0.3, 2.1, 0.14); // both inside doors stand open
   const nl = z.add(new THREE.PointLight('#ffcf87', 2.2, 3.4, 1.5), 8.7, F + 0.85, 9.1);
   // the fan
   const FP = PROPS.fan_body, top0 = Math.max(...Array.from(FP.p).filter((_, i) => i % 3 === 1)) * FP.m * 1.2, fan = z.add(new THREE.Group(), 7.35, 6.29, 10.5), blades = new THREE.Group(), fb = new Geo().prop('fan_blades', 0, -top0, 0, 0, { s: 1.2 }).mesh(); blades.add(fb); fan.add(new Geo().prop('fan_body', 0, -top0, 0, 0, { s: 1.2 }).mesh(), blades);
@@ -105,7 +105,7 @@ export function home(G) {
   const uni = z.add(new THREE.Group(), 8.08, F + 2.27, 14.55, -PI / 2); { const h = hero('hanger', { l: 0.4 }), u = hero('suit', { h: 1.27 }); h.position.y = -h.size.y + 0.012; u.position.y = -0.1 - 1.27; uni.add(h, u); } z.up(() => { uni.rotation.z = Math.sin(z.t * 0.8) * 0.012; });
   z.int(8.05, F + 1.45, 14.55, () => G.has('uniform') ? null : 'Put on your work clothes', () => { G.take('uniform', 'Dressed'); uni.visible = false; sfx.dress(); }, 2.6);
   let wet = 0; z.up(dt => { if (p.y > 3 && p.g && inR(p, 5.5, 8, 13.6, 16) && G.speed() > 4) { wet += dt; if (wet > 0.12) { sfx.slip(); G.die('slip', { imp: V(p.v.x * 0.9, 3.6, p.v.z * 0.9) }); } } else wet = 0; });
-  s.prop('Door_9', 5.3, F, 13.74, 1.266, { sx: 1.12 }); z.col(5.3, F, 13.74, 0.36, 2.1, 0.9);
+  s.prop('Door_9', 5.3, F, 13.74, 1.266 + PI, { sx: 1.12 }); z.col(5.3, F, 13.74, 0.36, 2.1, 0.9);
 
   // ---- kitchen
   const kz = [9.06, 9.61, 10.16, 10.71], kt = ['Kitchen_3Drawers', 'Kitchen_Sink', 'Kitchen_2Drawers', 'Kitchen_1Drawers'], KS = 1.08; z.put('Kitchen_Fridge', 1.42, F, 8.47, PI / 2, { s: 1.08 }); kz.forEach((q, i) => z.put(kt[i], 1.4, F, q, PI / 2, { s: KS, sy: kt[i] === 'Kitchen_Sink' ? KS : KS, fit: 1 })); z.put('Kitchen_Oven_Large', 1.4, F, 11.31, PI / 2, { s: 1.09 }).put('Kitchen_2Drawers', 1.4, F, 11.92, PI / 2, { s: KS });
