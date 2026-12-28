@@ -12,6 +12,10 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 - On a touch screen: left thumb walks, right thumb looks, buttons run, crouch and jump, and a tap uses whatever you're looking at
 
 ## What's new
+**12/27/26, fifth update**
+- You can't skip the hazards by walking along the gutter any more. Alder Street has a railing, and the downtown one can't be squeezed through
+- Running down the middle of the road gets you a bike courier
+
 **12/27/26, fourth update**
 - No more shortcuts. You can't leave by the window and run along the awnings, walk the gutter past everything, slip round the barriers or squeeze through things
 - Turning up after 9:30 now ends the day. There are 4 endings
