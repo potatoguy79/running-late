@@ -12,6 +12,11 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 - On a touch screen: left thumb walks, right thumb looks, buttons run, crouch and jump, and a tap uses whatever you're looking at
 
 ## What's new
+**12/27/26, seventh update**
+- Every sign in the game remade. Each shop has its own: raised letters, neon, gold leaf, painted boards, and a sign hanging over the sidewalk
+- New bus stop, dot matrix displays on the buses, warning signs, notices, menus, posters and price tags
+- New title screen with a proper logo. Controls are now under Settings and Pause
+
 **12/27/26, sixth update**
 - Sounds no longer repeat over and over after you die
 - Doorknobs are on the right side of the bedroom and bathroom doors
@@ -55,7 +60,7 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 `npm install`, then `npm run build`. Source is in `src/`. The build puts the code, styles and fonts into `index.html`; models and sounds load from `assets/`. To run it on your own machine, serve the folder (`npx serve`), since browsers won't load the assets from a double-clicked file.
 
 ## Credits
-**Code and type:** [three.js](https://threejs.org) (MIT). Overpass, Courier Prime and Reenie Beanie (SIL Open Font License).
+**Code and type:** [three.js](https://threejs.org) (MIT). Overpass, Courier Prime and Reenie Beanie (SIL Open Font License). Sign lettering cut from Titan One, Shrikhand, Cinzel, Racing Sans One, Abril Fatface, Limelight, Carter One, Leckerli One, Bungee, Alfa Slab One, Oswald, Monoton and Righteous (SIL Open Font License), and Yellowtail and Permanent Marker (Apache 2.0).
 
 **The potato:** ["Potato"](https://sketchfab.com/3d-models/d162368956e943dab5b95bdd97a10d3d) by \_bmf\_, a photogrammetry scan ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
 

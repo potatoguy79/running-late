@@ -94,20 +94,6 @@ export class Geo {
   }
 }
 
-export function sign(text, w, h, { bg = '#f4efe2', fg = '#1d2430', font = '900', size = 0.6, border = null, lines = null, glow = true, face = 'Overpass' } = {}) {
-  bg = INKS[bg] || bg; fg = INKS[fg] || fg; const c = document.createElement('canvas'), k = 256 / Math.max(w, h);
-  c.width = Math.max(8, w * k * 1.5 | 0); c.height = Math.max(8, h * k * 1.5 | 0);
-  const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
-  if (border) { x.strokeStyle = border; x.lineWidth = c.height * 0.06; x.strokeRect(x.lineWidth, x.lineWidth, c.width - 2 * x.lineWidth, c.height - 2 * x.lineWidth); }
-  const L = lines || [text]; x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-  let s = c.height * size / L.length; x.font = `${font} ${s}px "${face}", sans-serif`;
-  const mw = Math.max(...L.map(l => x.measureText(l).width)); if (mw > c.width * 0.86) { s *= c.width * 0.86 / mw; x.font = `${font} ${s}px "${face}", sans-serif`; }
-  L.forEach((l, i) => x.fillText(l, c.width / 2, c.height / 2 + (i - (L.length - 1) / 2) * s * 1.15 + s * 0.06));
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  const M = glow ? THREE.MeshBasicMaterial : THREE.MeshLambertMaterial;
-  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new M({ map: t }));
-}
-
 const KINDS = ['sleeve', 'shirt', 'alt', 'fcasual', 'dress', 'tank', 'casual', 'suit'], SHIRTS = ['#ee4136', '#2563b8', '#ffcb1f', '#35a35a', '#7b4fa3', '#f0f0ec', '#e8772e'];
 let kindN = 0;
 export function person({ kind = null, top = null, legs = null, hat = null, skin = null, sit = false, walk = false, clip = null, rate = 1 } = {}) {

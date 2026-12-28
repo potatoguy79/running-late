@@ -1,4 +1,5 @@
-import { THREE, Geo, sign } from './engine.js';
+import { THREE, Geo } from './engine.js';
+import { S } from './signs.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLB } from './assets.js';
 // The one thing in the game that is not drawn. It keeps its own film-like light, and the
@@ -10,7 +11,7 @@ export function potatoCase(z, x, y, zz, see = () => true) {
   s.box(x, y, zz, 0.56, 0.07, 0.56, '#ffffff').box(x, y + 0.07, zz, 0.48, P - 0.13, 0.48, '#ffffff').box(x, y + P - 0.06, zz, 0.54, 0.06, 0.54, '#ffffff').box(x, y + P, zz, 0.425, 0.012, 0.425, '#1f2a3d').cyl(x, y + P, zz, 0.15, 0.025, '#17181d', null, 0.15, 32);
   // brass plaque
   s.box(x, y + P - 0.34, zz - 0.247, 0.38, 0.135, 0.012, '#9a6f1c').box(x, y + P - 0.335, zz - 0.252, 0.365, 0.125, 0.008, '#e6b94a'); for (const a of [-0.17, 0.17]) s.egg(x + a, y + P - 0.272, zz - 0.257, 0.006, '#7a5614');
-  const pl = sign('', 0.35, 0.115, { lines: ['Last bit of', 'reality left'], bg: '#e6b94a', fg: '#4a3208', size: 0.74, font: '700', face: 'Courier Prime' }); z.add(pl, x, y + P - 0.272, zz - 0.26, Math.PI);
+  const pl = S.plaque(); z.add(pl, x, y + P - 0.272, zz - 0.26, Math.PI);
   // glass
   const G = 0.44, H = 0.4, glass = new THREE.Mesh(new THREE.BoxGeometry(G, H, G), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, metalness: 0, envMap: env, envMapIntensity: 0.3, specularIntensity: 0.35, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }));
   z.add(glass, x, y + P + H / 2, zz); for (const a of [-1, 1]) for (const b of [-1, 1]) s.box(x + a * G / 2, y + P, zz + b * G / 2, 0.008, H, 0.008, '#dff1fa'); for (const a of [-1, 1]) s.box(x + a * G / 2, y + P + H, zz, 0.01, 0.01, G + 0.01, '#dff1fa').box(x, y + P + H, zz + a * G / 2, G, 0.01, 0.01, '#dff1fa');

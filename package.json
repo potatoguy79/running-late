@@ -9,10 +9,27 @@
     "build": "node build.mjs"
   },
   "devDependencies": {
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/alfa-slab-one": "^6.0.1",
+    "@fontsource/bungee": "^6.0.1",
+    "@fontsource/carter-one": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
     "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/leckerli-one": "^6.0.0",
+    "@fontsource/limelight": "^6.0.0",
+    "@fontsource/monoton": "^6.0.0",
+    "@fontsource/oswald": "^6.0.1",
     "@fontsource/overpass": "^6.0.1",
+    "@fontsource/permanent-marker": "^6.0.0",
+    "@fontsource/racing-sans-one": "^6.0.0",
     "@fontsource/reenie-beanie": "^6.0.0",
+    "@fontsource/righteous": "^6.0.0",
+    "@fontsource/shrikhand": "^6.0.0",
+    "@fontsource/titan-one": "^6.0.0",
+    "@fontsource/yellowtail": "^6.0.0",
     "esbuild": "^0.28.2",
-    "three": "^0.180.0"
+    "opentype.js": "^2.0.2",
+    "three": "^0.180.0",
+    "wawoff2": "^2.0.1"
   }
 }
