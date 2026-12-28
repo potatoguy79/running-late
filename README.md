@@ -12,6 +12,15 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 - On a touch screen: left side walks, right side looks, tap the prompt to use things
 
 ## What's new
+**12/27/26, third update**
+- Real models made by real 3D artists: furniture, kitchen, cars, bikes, plants, street furniture and people, all redrawn in the game's ink style
+- Your apartment is rebuilt from scratch, and the front door no longer snags you or flickers
+- New goose. It walks, turns, eats and holds a grudge
+- People walk, sit, drive and carry planks properly, and you are now a proper character when you die
+- Every sound replaced with an original recording that is only trimmed and levelled
+- Shops have things in their windows and the streets go somewhere
+- One real potato
+
 **12/27/26, second update**
 - New look: flat comic-book colours, solid ink lines, a blue sky, and hundreds of new things in every room and street
 - New sound: every noise is now a real recording, placed where it happens, with echo that changes from room to room
@@ -24,15 +33,24 @@ You wake up at 7:00. Find your clothes, get your bus pass, catch the 14, cross d
 - Some hazards move once you've beaten them twice
 
 ## Building it
-`npm install`, then `npm run build`. Source is in `src/`, and the build puts everything into one file, `index.html`, which is what the site serves.
+`npm install`, then `npm run build`. Source is in `src/`. The build puts the code, styles and fonts into `index.html`; models and sounds load from `assets/`. To run it on your own machine, serve the folder (`npx serve`), since browsers won't load the assets from a double-clicked file.
 
 ## Credits
-- 3D: [three.js](https://threejs.org) (MIT)
-- Typefaces: Overpass, Courier Prime and Reenie Beanie (SIL Open Font License)
-- Foley: [Kenney](https://kenney.nl) (CC0)
-- Goose: "Low flyover by five Canadian Geese" by Extemporalist, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Low_flyover_by_five_Canadian_Geese.flac) (CC0)
-- Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0), with notes layered and a wooden crash added
-- Field recordings (CC0) from [Freesound](https://freesound.org): Sempoo, bowlingballout, kyles, are16ocean, C_Rogers, krissyeliot, guitarguy1985, toiletrolltube, ibirdfilm, fastson, TrygveN and soundmary, by way of ESC-50; others by way of FSD50K
-- More recordings (CC0) from [OpenGameArt](https://opengameart.org), collected in [game-sound-effects](https://github.com/ChrisWu132/game-sfx)
+**Code and type:** [three.js](https://threejs.org) (MIT). Overpass, Courier Prime and Reenie Beanie (SIL Open Font License).
 
-The recordings were trimmed, levelled and layered for the game.
+**The potato:** ["Potato"](https://sketchfab.com/3d-models/d162368956e943dab5b95bdd97a10d3d) by \_bmf\_, a photogrammetry scan ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+
+**Models, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recoloured and reduced for the game**
+- ["Goose animation"](https://sketchfab.com/3d-models/f36f865650a34f578780e0fcf95be99e) by dinomaster
+- [Toaster](https://sketchfab.com/3d-models/0dd620043178479db6752ab103b1e04e) by temp0.crazy
+- ["Old Piano"](https://sketchfab.com/3d-models/fc9cc06615084298b4c0c0a02244f356) by lois.aubree
+- ["Juice vending machine"](https://sketchfab.com/3d-models/0d2020330f46460483846da5ee0749df) by carlosbarrera_10
+- [Water cooler](https://sketchfab.com/3d-models/4b88c4c4e94c497ca39f831f374e89fc) by tboiston
+- [Skateboard](https://sketchfab.com/3d-models/4bd311032f364db18dafffb866ddb9f3) by IrenaSantoso
+- ["Panasonic RC 6088"](https://sketchfab.com/3d-models/72801a6b5e8044a19fd14498493efc14) clock radio by sirenko
+
+**Models, CC0:** furniture, people and cars by [Quaternius](https://quaternius.com), street and kitchen pieces by [Kay Lousberg](https://kaylousberg.com), ceiling fan by [Poly Haven](https://polyhaven.com)
+
+**Picture over the bed:** "Under the Wave off Kanagawa" by Katsushika Hokusai (public domain)
+
+**Recordings, CC0:** from [Freesound](https://freesound.org), by way of FSD50K: 000600, 13FPanska\_Sychra\_Petr, Adam\_N, adeluc4, antique98, blukotek, callumgrgbrrgbrvb, CapsLok, chripei, cognito perceptu, corkscr3w, cybergrrl, daboy291, Daphne\_in\_Wonderland, drewkelly, edhutschek, esperri, fellwell5, GentlemanWalrus, GiocoSound, graveyard love, helupema, hintringer, HoBoTrails, JarredGibb, jop9798, JWMalahy, jyoung20, klakmart, Lau7, ldezem, mickyman5000, misosound, NHumphrey, ondondvo, qubodup, RutgerMuller, SoundCollectah, soundmary, Soundscape\_Leuphana, Swoboman87, Taberius, tedthetrumpet, tsidilin, vrodge, weaveofkev, wjoojoo, xavimuse, zendry423. Also [Kenney](https://kenney.nl), and [OpenGameArt](https://opengameart.org) clips collected in [game-sound-effects](https://github.com/ChrisWu132/game-sfx).
