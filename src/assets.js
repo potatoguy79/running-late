@@ -12,7 +12,7 @@ async function props() {
 }
 const glb = (k, f) => loader.loadAsync(url(f)).then(g => { GLB[k] = g; });
 export async function loadAssets(tick) {
-  const P = ['suit', 'casual', 'sleeve', 'shirt', 'alt', 'fcasual', 'dress', 'tank'], T = ['cooler', 'piano', 'skateboard', 'toaster', 'vending', 'clock'], jobs = [props(), loadSounds(), glb('goose', 'goose.glb'), ...P.map(k => glb(k, `p_${k}.glb`)), ...T.map(k => glb('t_' + k, `t_${k}.glb`)), ...['wave', 'arles', 'kandinsky', 'chatnoir', 'hare', 'rain'].map(k => new THREE.TextureLoader().loadAsync(url(`art_${k}.webp`)).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ART[k] = t; }).catch(() => {}))];
+  const P = ['suit', 'casual', 'sleeve', 'shirt', 'alt', 'fcasual', 'dress', 'tank'], T = ['cooler', 'piano', 'skateboard', 'toaster', 'vending', 'clock'], jobs = [props(), loadSounds(), glb('goose', 'goose.glb'), ...P.map(k => glb(k, `p_${k}.glb`)), ...T.map(k => glb('t_' + k, `t_${k}.glb`)), ...['wave'].map(k => new THREE.TextureLoader().loadAsync(url(`art_${k}.webp`)).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ART[k] = t; }).catch(() => {}))];
   let n = 0; jobs.forEach(j => j.then(() => tick(++n / jobs.length))); await Promise.all(jobs);
   glb('potato', 'potato.glb').catch(() => {}); // the big one arrives when it arrives
 }
